@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PulseIQ — AI Decision Intelligence Platform</title>
+  <meta name="description" content="PulseIQ is an AI-powered Decision Intelligence Platform that transforms community data into actionable insights through predictive analytics, natural language AI, and intelligent automation." />
+  <meta name="keywords" content="AI, decision intelligence, smart city, analytics, predictive, urban mobility, healthcare, environment" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <!-- Ambient Background -->
+  <div class="ambient-bg">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
+
+  <!-- App Shell -->
+  <div class="app-shell">
+
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <div class="logo">
+          <div class="logo-icon">
+            <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
+              <circle cx="14" cy="14" r="12" stroke="url(#lg1)" stroke-width="2"/>
+              <path d="M7 14 Q14 6 21 14 Q14 22 7 14Z" fill="url(#lg2)" opacity="0.8"/>
+              <circle cx="14" cy="14" r="3" fill="#00d4ff"/>
+              <defs>
+                <linearGradient id="lg1" x1="0" y1="0" x2="28" y2="28">
+                  <stop offset="0%" stop-color="#6c63ff"/>
+                  <stop offset="100%" stop-color="#00d4ff"/>
+                </linearGradient>
+                <linearGradient id="lg2" x1="0" y1="0" x2="28" y2="28">
+                  <stop offset="0%" stop-color="#6c63ff" stop-opacity="0.6"/>
+                  <stop offset="100%" stop-color="#00d4ff" stop-opacity="0.6"/>
+                </linearGradient>
+              </defs>
+            </svg>
+          </div>
+          <div class="logo-text">
+            <span class="logo-name">PulseIQ</span>
+            <span class="logo-tagline">Decision Intelligence</span>
+          </div>
+        </div>
+        <button class="sidebar-toggle" id="sidebarToggle" aria-label="Toggle sidebar">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+            <path d="M3 5h14M3 10h14M3 15h14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+        </button>
+      </div>
+
+      <nav class="sidebar-nav">
+        <div class="nav-section-label">Overview</div>
+        <a href="#" class="nav-item active" data-page="dashboard" id="nav-dashboard">
+          <span class="nav-icon">
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+              <rect x="2" y="2" width="7" height="7" rx="1.5" stroke="currentColor" stroke-width="1.5"/>
+              <rect x="11" y="2" width="7" height="7" rx="1.5" stroke="currentColor" stroke-width="1.5"/>
+              <rect x="2" y="11" width="7" height="7" rx="1.5" stroke="currentColor" stroke-width="1.5"/>
+              <rect x="11" y="11" width="7" height="7" rx="1.5" stroke="currentColor" stroke-width="1.5"/>
+            </svg>
+          </span>
+          <span class="nav-label">Dashboard</span>
+          <span class="nav-badge" id="badge-dashboard"></span>
+        </a>
+
+        <a href="#" class="nav-item" data-page="feedback" id="nav-feedback">
+          <span class="nav-icon">
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+              <path d="M17 10c0 3.866-3.134 7-7 7a6.97 6.97 0 01-3.5-.935L3 17l.935-3.5A6.97 6.97 0 013 10c0-3.866 3.134-7 7-7s7 3.134 7 7z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+              <path d="M10 6v5M10 13.5h.01" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+          </span>
+          <span class="nav-label">Citizen Feedback</span>
+          <span class="nav-badge nav-badge-new">NEW</span>
+        </a>
+
+        <div class="nav-section-label">Intelligence</div>
+        <a href="#" class="nav-item" data-page="chat" id="nav-chat">
+          <span class="nav-icon">
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+              <path d="M17 10c0 3.866-3.134 7-7 7a6.97 6.97 0 01-3.5-.935L3 17l.935-3.5A6.97 6.97 0 013 10c0-3.866 3.134-7 7-7s7 3.134 7 7z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+              <path d="M7 10h.01M10 10h.01M13 10h.01" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+          </span>
+          <span class="nav-label">AI Analyst</span>
+          <span class="nav-badge nav-badge-new">AI</span>
+        </a>
+
+        <a href="#" class="nav-item" data-page="domains" id="nav-domains">
+          <span class="nav-icon">
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+              <circle cx="10" cy="10" r="7.5" stroke="currentColor" stroke-width="1.5"/>
+              <path d="M10 2.5C10 2.5 7 6 7 10s3 7.5 3 7.5M10 2.5c0 0 3 3.5 3 7.5s-3 7.5-3 7.5M2.5 10h15" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+            </svg>
+          </span>
+          <span class="nav-label">Domain Explorer</span>
+        </a>
+
+        <div class="nav-section-label">Analytics</div>
+        <a href="#" class="nav-item" data-page="predictor" id="nav-predictor">
+          <span class="nav-icon">
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+              <path d="M3 15l4-5 3 3 4-6 3 3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+              <circle cx="17" cy="5" r="2" fill="currentColor" opacity="0.5"/>
+            </svg>
+          </span>
+          <span class="nav-label">Predictive Analytics</span>
+        </a>
+
+        <a href="#" class="nav-item" data-page="anomaly" id="nav-anomaly">
+          <span class="nav-icon">
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+              <path d="M10 3L18 17H2L10 3z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+              <path d="M10 9v3M10 14.5h.01" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+            </svg>
+          </span>
+          <span class="nav-label">Anomaly Alerts</span>
+          <span class="nav-badge nav-badge-alert" id="badge-anomaly">3</span>
+        </a>
+
+        <div class="nav-section-label">Tools</div>
+        <a href="#" class="nav-item" data-page="simulator" id="nav-simulator">
+          <span class="nav-icon">
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+              <rect x="2" y="8" width="16" height="4" rx="2" stroke="currentColor" stroke-width="1.5"/>
+              <circle cx="7" cy="10" r="2" fill="currentColor"/>
+              <circle cx="14" cy="5" r="1.5" stroke="currentColor" stroke-width="1.5"/>
+              <circle cx="14" cy="15" r="1.5" stroke="currentColor" stroke-width="1.5"/>
+              <path d="M14 6.5v2M14 11.5v2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+            </svg>
+          </span>
+          <span class="nav-label">Scenario Simulator</span>
+        </a>
+
+        <a href="#" class="nav-item" data-page="reports" id="nav-reports">
+          <span class="nav-icon">
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+              <path d="M5 2h7l4 4v12a1 1 0 01-1 1H5a1 1 0 01-1-1V3a1 1 0 011-1z" stroke="currentColor" stroke-width="1.5"/>
+              <path d="M12 2v4h4M7 9h6M7 12h6M7 15h4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+            </svg>
+          </span>
+          <span class="nav-label">AI Reports</span>
+        </a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="city-status">
+          <div class="status-dot pulse-green"></div>
+          <span id="sidebarCityName">Detecting city…</span>
+        </div>
+        <div class="last-updated" id="lastUpdated">Updated just now</div>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="main-content" id="mainContent">
+
+      <!-- Top Header Bar -->
+      <header class="top-bar">
+        <div class="top-bar-left">
+          <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Open menu">
+            <svg width="22" height="22" viewBox="0 0 22 22" fill="none">
+              <path d="M3 6h16M3 11h16M3 16h16" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+            </svg>
+          </button>
+          <div class="breadcrumb" id="breadcrumb">
+            <span>Dashboard</span>
+          </div>
+        </div>
+        <div class="top-bar-right">
+          <!-- Live Weather/AQI Pill -->
+          <div class="live-data-pill" id="liveDataPill" style="display:none">
+            <span class="live-pulse"></span>
+            <span id="liveTempIcon">🌤️</span>
+            <span id="liveTemp">--</span>°C
+            <span class="live-divider">|</span>
+            <span id="liveAqiIcon">🍃</span>
+            <span>AQI</span>
+            <span id="liveAqiVal" class="aqi-val">--</span>
+          </div>
+
+          <!-- City Switcher Pill -->
+          <div class="city-switcher-pill" id="citySwitcherPill" title="Switch city">
+            <div class="city-pill-detecting" id="cityPillDetecting">
+              <div class="pill-spinner"></div>
+              <span>Detecting…</span>
+            </div>
+            <div class="city-pill-ready" id="cityPillReady" style="display:none">
+              <span class="city-pill-flag" id="cityPillFlag">🌍</span>
+              <span class="city-pill-name" id="cityPillName">City</span>
+              <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
+                <path d="M3 4.5l3 3 3-3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+          </div>
+
+          <div class="search-bar" id="searchBar">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+              <circle cx="7" cy="7" r="5" stroke="currentColor" stroke-width="1.5"/>
+              <path d="M11 11l3 3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+            </svg>
+            <input type="text" placeholder="Search across all domains..." id="globalSearch" />
+          </div>
+          <div class="notif-btn" id="notifBtn" title="Notifications">
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+              <path d="M10 2a6 6 0 00-6 6v3l-1.5 2.5h15L16 11V8a6 6 0 00-6-6zM8 16a2 2 0 004 0" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+            </svg>
+            <span class="notif-dot"></span>
+          </div>
+          <div class="user-avatar" title="City Admin">CA</div>
+        </div>
+      </header>
+
+      <!-- Pages -->
+      <div class="pages-container">
+
+        <!-- Page: Dashboard -->
+        <section class="page active" id="page-dashboard">
+          <div class="page-header">
+            <div>
+              <h1 class="page-title">City Intelligence Overview</h1>
+              <p class="page-subtitle">Real-time AI insights across all community domains</p>
+            </div>
+            <div class="page-actions">
+              <button class="btn btn-ghost" id="refreshDashboard">
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                  <path d="M14 8A6 6 0 112 8a6 6 0 012.5-4.9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                  <path d="M2 3v3h3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                Refresh
+              </button>
+              <button class="btn btn-primary" onclick="window.PulseIQ.navigate('reports')">
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                  <path d="M8 3v8M5 8l3 3 3-3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                  <path d="M3 13h10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                </svg>
+                Export Report
+              </button>
+            </div>
+          </div>
+
+          <!-- City Health Score Hero -->
+          <div class="city-health-hero" id="cityHealthHero">
+            <div class="health-score-ring">
+              <canvas id="healthRingChart" width="160" height="160"></canvas>
+              <div class="health-score-center">
+                <span class="health-score-value" id="healthScoreValue">--</span>
+                <span class="health-score-label">City Score</span>
+              </div>
+            </div>
+            <div class="health-metrics">
+              <h2 class="health-title" id="cityHealthTitle">City Health Index</h2>
+              <p class="health-desc">AI-computed composite score across 6 community domains</p>
+              <div class="health-domain-bars" id="healthDomainBars"></div>
+            </div>
+            <div class="health-ai-insight">
+              <div class="ai-badge">
+                <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+                  <path d="M7 1l1.5 3.5L12 5l-2.5 2.5.5 3.5L7 9.5 4 11l.5-3.5L2 5l3.5-.5L7 1z" fill="#6c63ff"/>
+                </svg>
+                AI Insight
+              </div>
+              <p id="healthInsightText">Analyzing city data...</p>
+            </div>
+          </div>
+
+          <!-- Domain KPI Cards -->
+          <div class="section-header">
+            <h2 class="section-title">Domain Overview</h2>
+            <span class="section-badge">6 Domains Active</span>
+          </div>
+          <div class="domain-cards-grid" id="domainCardsGrid"></div>
+
+          <!-- Two-column: Alerts + Recommendations -->
+          <div class="dashboard-bottom-grid">
+            <div class="glass-card">
+              <div class="card-header">
+                <h3 class="card-title">
+                  <span class="title-dot dot-red"></span>
+                  Live Alerts
+                </h3>
+                <button class="btn-link" onclick="window.PulseIQ.navigate('anomaly')">View All →</button>
+              </div>
+              <div class="alerts-feed" id="dashboardAlertsFeed"></div>
+            </div>
+            <div class="glass-card">
+              <div class="card-header">
+                <h3 class="card-title">
+                  <span class="title-dot dot-purple"></span>
+                  AI Recommendations
+                </h3>
+                <div class="ai-powered-label">AI Powered</div>
+              </div>
+              <div class="recommendations-list" id="recommendationsList"></div>
+            </div>
+          </div>
+
+          <!-- Activity Chart -->
+          <div class="glass-card mt-4">
+            <div class="card-header">
+              <h3 class="card-title">City Activity Trends — Last 30 Days</h3>
+              <div class="chart-legend" id="activityLegend"></div>
+            </div>
+            <div class="chart-container">
+              <canvas id="activityChart"></canvas>
+            </div>
+          </div>
+        </section>
+
+        <!-- Page: AI Analyst Chat -->
+        <section class="page" id="page-chat">
+          <div class="page-header">
+            <div>
+              <h1 class="page-title">AI Analyst</h1>
+              <p class="page-subtitle">Ask anything about city data in natural language</p>
+            </div>
+            <div class="page-actions">
+              <button class="btn btn-ghost" id="clearChat">Clear Chat</button>
+            </div>
+          </div>
+          <div class="chat-layout">
+            <div class="chat-main">
+              <div class="chat-messages" id="chatMessages">
+                <!-- Welcome message injected by JS -->
+              </div>
+              <div class="chat-input-area">
+                <div class="suggested-queries" id="suggestedQueries"></div>
+                <div class="chat-input-row">
+                  <div class="chat-input-wrap">
+                    <textarea class="chat-input" id="chatInput" placeholder="Ask about city data... e.g. 'What are the top 3 health concerns this month?'" rows="1"></textarea>
+                    <button class="chat-send-btn" id="chatSendBtn" aria-label="Send message">
+                      <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                        <path d="M17 10L3 3l3 7-3 7 14-7z" fill="currentColor"/>
+                      </svg>
+                    </button>
+                  </div>
+                </div>
+                <p class="chat-disclaimer">PulseIQ AI uses simulated city data. Responses are AI-generated for demonstration.</p>
+              </div>
+            </div>
+            <div class="chat-sidebar">
+              <div class="glass-card">
+                <h3 class="card-title mb-3">💡 Quick Prompts</h3>
+                <div class="quick-prompts" id="quickPrompts"></div>
+              </div>
+              <div class="glass-card mt-3">
+                <h3 class="card-title mb-3">📊 Context</h3>
+                <div class="context-panel" id="contextPanel"></div>
+              </div>
+              <div class="glass-card mt-3">
+                <h3 class="card-title mb-3">📁 RAG Vector Index</h3>
+                <div id="ragSourcesPanel" class="rag-sources-panel">
+                  <div style="font-size:11px;color:var(--text-muted);text-align:center;padding:12px 0;">
+                    Waiting for AI Analyst query...
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Page: Domain Explorer -->
+        <section class="page" id="page-domains">
+          <div class="page-header">
+            <div>
+              <h1 class="page-title">Domain Explorer</h1>
+              <p class="page-subtitle">Deep-dive analytics across all city domains</p>
+            </div>
+          </div>
+          <div class="domain-tabs" id="domainTabs"></div>
+          <div class="domain-content" id="domainContent"></div>
+        </section>
+
+        <!-- Page: Predictive Analytics -->
+        <section class="page" id="page-predictor">
+          <div class="page-header">
+            <div>
+              <h1 class="page-title">Predictive Analytics</h1>
+              <p class="page-subtitle">AI-powered forecasts for the next 30, 60, and 90 days</p>
+            </div>
+            <div class="page-actions">
+              <div class="forecast-toggle" id="forecastToggle">
+                <button class="toggle-btn active" data-days="30">30 Days</button>
+                <button class="toggle-btn" data-days="60">60 Days</button>
+                <button class="toggle-btn" data-days="90">90 Days</button>
+              </div>
+            </div>
+          </div>
+          <div class="predictor-content" id="predictorContent"></div>
+        </section>
+
+        <!-- Page: Anomaly Alerts -->
+        <section class="page" id="page-anomaly">
+          <div class="page-header">
+            <div>
+              <h1 class="page-title">Anomaly Alert Center</h1>
+              <p class="page-subtitle">AI-detected anomalies with root-cause analysis</p>
+            </div>
+            <div class="page-actions">
+              <div class="severity-filter" id="severityFilter">
+                <button class="filter-btn active" data-severity="all">All</button>
+                <button class="filter-btn" data-severity="critical">Critical</button>
+                <button class="filter-btn" data-severity="warning">Warning</button>
+                <button class="filter-btn" data-severity="info">Info</button>
+              </div>
+            </div>
+          </div>
+          <div class="anomaly-stats-row" id="anomalyStatsRow"></div>
+          <div class="anomaly-list" id="anomalyList"></div>
+        </section>
+
+        <!-- Page: Scenario Simulator -->
+        <section class="page" id="page-simulator">
+          <div class="page-header">
+            <div>
+              <h1 class="page-title">Scenario Simulator</h1>
+              <p class="page-subtitle">Simulate policy interventions and see projected impact</p>
+            </div>
+            <div class="page-actions">
+              <button class="btn btn-ghost" id="resetSimulator">Reset All</button>
+              <button class="btn btn-primary" id="runSimulation">
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                  <path d="M5 3l9 5-9 5V3z" fill="currentColor"/>
+                </svg>
+                Run Simulation
+              </button>
+            </div>
+          </div>
+          <div class="simulator-layout">
+            <div class="simulator-controls glass-card" id="simulatorControls"></div>
+            <div class="simulator-results" id="simulatorResults"></div>
+          </div>
+        </section>
+
+        <!-- Page: AI Reports -->
+        <section class="page" id="page-reports">
+          <div class="page-header">
+            <div>
+              <h1 class="page-title">AI Intelligence Reports</h1>
+              <p class="page-subtitle">Auto-generated AI reports across all city domains</p>
+            </div>
+          </div>
+          <div class="reports-grid" id="reportsGrid"></div>
+          <div class="report-preview glass-card mt-4" id="reportPreview" style="display:none;">
+            <div class="card-header">
+              <h3 class="card-title" id="reportPreviewTitle">Report Preview</h3>
+              <div class="report-actions">
+                <button class="btn btn-ghost btn-sm" id="copyReport">Copy</button>
+                <button class="btn btn-primary btn-sm" id="downloadReport">Download</button>
+              </div>
+            </div>
+            <div class="report-content" id="reportContent"></div>
+          </div>
+        </section>
+
+        <!-- Page: Citizen Feedback -->
+        <section class="page" id="page-feedback">
+          <!-- Content injected by CitizenFeedbackModule.init() -->
+        </section>
+
+      </div><!-- /pages-container -->
+    </main>
+  </div><!-- /app-shell -->
+
+  <!-- Notification Panel -->
+  <div class="notif-panel" id="notifPanel">
+    <div class="notif-panel-header">
+      <h3>Notifications</h3>
+      <button class="notif-close" id="notifClose">✕</button>
+    </div>
+    <div class="notif-list" id="notifList"></div>
+  </div>
+  <div class="notif-overlay" id="notifOverlay"></div>
+
+  <!-- Toast Container -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <!-- City Welcome Modal -->
+  <div class="city-modal-overlay" id="cityModalOverlay">
+    <div class="city-modal" id="cityModal">
+      <div class="city-modal-header">
+        <div class="city-modal-logo">
+          <svg width="36" height="36" viewBox="0 0 28 28" fill="none">
+            <circle cx="14" cy="14" r="12" stroke="url(#mlg1)" stroke-width="2"/>
+            <path d="M7 14 Q14 6 21 14 Q14 22 7 14Z" fill="url(#mlg2)" opacity="0.8"/>
+            <circle cx="14" cy="14" r="3" fill="#00d4ff"/>
+            <defs>
+              <linearGradient id="mlg1" x1="0" y1="0" x2="28" y2="28">
+                <stop offset="0%" stop-color="#6c63ff"/>
+                <stop offset="100%" stop-color="#00d4ff"/>
+              </linearGradient>
+              <linearGradient id="mlg2" x1="0" y1="0" x2="28" y2="28">
+                <stop offset="0%" stop-color="#6c63ff" stop-opacity="0.6"/>
+                <stop offset="100%" stop-color="#00d4ff" stop-opacity="0.6"/>
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+        <h2 class="city-modal-title">Welcome to <span>PulseIQ</span></h2>
+        <p class="city-modal-subtitle">AI Decision Intelligence Platform — Select your city to get started with real-time insights</p>
+      </div>
+
+      <div class="city-modal-detect">
+        <button class="city-detect-btn" id="detectLocationBtn">
+          <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+            <circle cx="9" cy="9" r="3" fill="currentColor"/>
+            <circle cx="9" cy="9" r="7" stroke="currentColor" stroke-width="1.5"/>
+            <path d="M9 2V1M9 17v-1M2 9H1M17 9h-1" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+          Auto-Detect My Location
+        </button>
+        <div class="city-detect-status" id="detectStatus"></div>
+      </div>
+
+      <div class="city-modal-divider"><span>or choose manually</span></div>
+
+      <div class="city-modal-search">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+          <circle cx="7" cy="7" r="5" stroke="#94a3b8" stroke-width="1.5"/>
+          <path d="M11 11l3 3" stroke="#94a3b8" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>
+        <input type="text" id="citySearchInput" placeholder="Search city…" autocomplete="off"/>
+      </div>
+
+      <div class="city-grid" id="cityGrid"></div>
+
+      <div class="city-modal-footer">
+        <button class="btn btn-ghost btn-sm" id="skipCityModal">Skip — Use Default</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- City Dropdown -->
+  <div class="city-dropdown" id="cityDropdown">
+    <div class="city-dropdown-header">
+      <div class="city-dd-search">
+        <svg width="14" height="14" viewBox="0 0 16 16" fill="none">
+          <circle cx="7" cy="7" r="5" stroke="#94a3b8" stroke-width="1.5"/>
+          <path d="M11 11l3 3" stroke="#94a3b8" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>
+        <input type="text" id="ddCitySearch" placeholder="Search city…" autocomplete="off"/>
+      </div>
+    </div>
+    <div class="city-dd-list" id="cityDdList"></div>
+    <div class="city-dd-footer">
+      <button class="city-detect-btn city-detect-btn-sm" id="ddDetectBtn">
+        <svg width="14" height="14" viewBox="0 0 18 18" fill="none">
+          <circle cx="9" cy="9" r="3" fill="currentColor"/>
+          <circle cx="9" cy="9" r="7" stroke="currentColor" stroke-width="1.5"/>
+          <path d="M9 2V1M9 17v-1M2 9H1M17 9h-1" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>
+        Re-detect Location
+      </button>
+    </div>
+  </div>
+  <div class="city-dropdown-overlay" id="cityDropdownOverlay"></div>
+
+  <!-- Scripts -->
+  <script src="js/data.js"></script>
+  <script src="js/city-manager.js"></script>
+  <script src="js/ai-engine.js"></script>
+  <script src="js/charts.js"></script>
+  <script src="js/dashboard.js"></script>
+  <script src="js/domain-explorer.js"></script>
+  <script src="js/predictor.js"></script>
+  <script src="js/anomaly.js"></script>
+  <script src="js/simulator.js"></script>
+  <script src="js/reports.js"></script>
+  <script src="js/citizen-feedback.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
